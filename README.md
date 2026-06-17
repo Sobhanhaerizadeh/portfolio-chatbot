@@ -1,114 +1,72 @@
-# 🤖 Sobi — KI-Chatbot für Portfolio-Websites / Mein persönlicher KI-Chatbot
+# 🤖 Sobi — AI Chatbot for Portfolio Websites / My Personal AI Chatbot
 
-> Ein persönlicher KI-Assistent der auf deiner Portfolio-Website läuft und Besuchern automatisch Fragen über dich, deine Skills und deine Projekte beantwortet.
+> A personal AI assistant that runs on your portfolio website and automatically answers visitors' questions about you, your skills, and your projects.
 
 <img width="453" height="207" alt="image" src="https://github.com/user-attachments/assets/5ab4dd67-2856-44b4-b264-61a2684a798a" />
 
 
 ![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?style=flat-square&logo=php&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Claude](https://img.shields.io/badge/Anthropic-Claude_Haiku-D97706?style=flat-square&logo=anthropic&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google-Gemini_2.5_Flash-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?style=flat-square&logo=css3&logoColor=white)
 
 ---
 
-## ✨ Features - Was kann Sobi?
+## ✨ Features - What can Sobi do?
 
-- 🧠 **KI-gestützte Antworten** via Anthropic Claude Haiku
-- 💬 **Dynamische Suggestion Buttons** — KI schlägt nach jeder Antwort passende Folgefragen vor
-- 🎨 **Lila Dark Theme** — elegant und modern
-- 📱 **Vollständig responsiv** — auf kleinen Geräten öffnet sich Sobi fullscreen
-- 🔒 **Sicher** — API Key wird niemals im Frontend exponiert
-- ⚡ **Tipp-Animation** — zeigt an wenn Sobi tippt
-- 🌍 **Mehrsprachig** — antwortet in der Sprache des Besuchers
-- 🚀 **Einfache Integration** — nur 2 Zeilen HTML nötig
+- 🧠 **AI-powered answers** via Google Gemini 2.5 Flash
+- 💬 **Dynamic suggestion buttons** — the AI suggests relevant follow-up questions after every answer
+- 🎨 **Purple dark theme** — elegant and modern
+- 📱 **Fully responsive** — on small devices Sobi opens in fullscreen
+- 🔒 **Secure** — the API key is never exposed in the frontend
+- ⚡ **Typing animation** — shows when Sobi is typing
+- 🌍 **Multilingual** — replies in the visitor's language
+- 🚀 **Easy integration** — only 2 lines of HTML needed
 
 ---
 
-## 📁 Projektstruktur
+## 📁 Project Structure
 
 ```
 portfolio-chatbot/
-├── chat.php        ← Backend: liest .env, sendet Anfrage an Claude API
-├── chatbot.js      ← Frontend: Widget-Logik, Suggestions, Animationen
-├── chatbot.css     ← Design: Lila Dark Theme, vollständig responsiv
-├── index.html    ← Vorschau-Seite zum lokalen Testen
-├── .env            ← 🔒 API Key (NICHT auf GitHub!)
-├── .gitignore      ← schützt .env vor GitHub
+├── chat.php        ← Backend: reads .env, sends the request to the Gemini API
+├── chatbot.js      ← Frontend: widget logic, suggestions, animations
+├── chatbot.css     ← Design: purple dark theme, fully responsive
+├── index.html      ← Preview page for local testing
+├── .env            ← 🔒 API key (NOT on GitHub!)
+├── .gitignore      ← protects .env from GitHub
 └── README.md
 ```
 
 ---
 
-## 🚀 So funktioniert es
+## 🚀 How It Works
 
 ```
-Besucher tippt Frage
+Visitor types a question
         ↓
-  chatbot.js (Frontend)
+  chatbot.js (frontend)
         ↓
-  chat.php (Backend) ← API Key sicher versteckt
+  chat.php (backend) ← API key safely hidden
         ↓
-  Anthropic Claude API
+  Google Gemini API
         ↓
   { "reply": "...", "suggestions": ["...", "..."] }
         ↓
-  Antwort + neue Suggestion Buttons erscheinen
+  Answer + new suggestion buttons appear
 ```
 
 ---
 
-## ⚙️ Installation
+## 🎨 Preview
 
-### 1. Repository klonen
-
-```bash
-git clone https://github.com/Sobhanhaerizadeh/portfolio-chatbot.git
-cd portfolio-chatbot
-```
-
-### 2. API Key holen
-
-Gehe auf [console.anthropic.com](https://console.anthropic.com) → **API Keys** → Key erstellen & kopieren.
-
-### 3. `.env` Datei erstellen
-
-```env
-ANTHROPIC_API_KEY=sk-ant-dein-key-hier
-```
-
-> ⚠️ Die `.env` Datei wird durch `.gitignore` geschützt und nie auf GitHub hochgeladen!
-
-### 4. Dateien auf Server hochladen
-
-```
-✅ chat.php
-✅ chatbot.js
-✅ chatbot.css
-✅ .env  ← nur auf dem Server, nie auf GitHub!
-```
-
-### 5. In deine Website einbinden
-
-Füge diese 2 Zeilen vor `</body>` in jede HTML-Seite ein:
-
-```html
-<link rel="stylesheet" href="/chatbot.css">
-<script src="/chatbot.js" defer></script>
-</body>
-```
-
----
-
-## 🎨 Vorschau
-
-Der **Sobi-Button** erscheint fest unten rechts auf deiner Website:
+The **Sobi button** appears fixed at the bottom right of your website:
 
 <img width="1522" height="752" alt="image" src="https://github.com/user-attachments/assets/693688aa-8a29-4dae-9925-df283b8a66ca" />
 
 
 
-Beim Klick öffnet sich das Chat-Fenster:
+On click, the chat window opens:
 
 <img width="456" height="627" alt="image" src="https://github.com/user-attachments/assets/5c16c365-4a3e-480a-bb7e-84dab9c9c1b5" />
 
@@ -118,35 +76,36 @@ Beim Klick öffnet sich das Chat-Fenster:
 
 ---
 
-## 🔒 Sicherheit
+## 🔒 Security
 
-| Was | Wo | Sicher? |
+| What | Where | Safe? |
 |---|---|---|
-| `chat.php` | GitHub & Server | ✅ Kein Key enthalten |
-| `chatbot.js` | GitHub & Server | ✅ |
-| `chatbot.css` | GitHub & Server | ✅ |
-| `.env` | Nur Server | ✅ Durch `.gitignore` geschützt |
+| `chat.php` | GitHub & server | ✅ No key included |
+| `chatbot.js` | GitHub & server | ✅ |
+| `chatbot.css` | GitHub & server | ✅ |
+| `.env` | Server only | ✅ Protected by `.gitignore` |
 
 ---
 
 ## 📦 Tech Stack
 
-| Technologie | Verwendung |
+| Technology | Purpose |
 |---|---|
-| PHP 8.x | Backend, API-Kommunikation |
-| JavaScript (ES6+) | Chat-Widget, DOM-Manipulation |
-| CSS3 | Design, Animationen, Responsive |
-| Anthropic Claude Haiku | KI-Antworten & Suggestions |
+| PHP 8.x | Backend, API communication |
+| JavaScript (ES6+) | Chat widget, DOM manipulation |
+| CSS3 | Design, animations, responsive |
+| Google Gemini 2.5 Flash | AI answers & suggestions |
 
 ---
 
-## 👤 Autor
+## 👤 Author
 
 **Sobhan Haerizadeh**
-Webentwickler & Auszubildender Fachinformatiker für Anwendungsentwicklung
+Web Developer & Trainee IT Specialist for Application Development
 
 [![GitHub](https://img.shields.io/badge/GitHub-SobhanHaerizadeh-181717?style=flat-square&logo=github)](https://github.com/SobhanHaerizadeh)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-sobhanhaerizadeh-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/sobhanhaerizadeh)
 [![Website](https://img.shields.io/badge/Website-sobhanhaerizadeh.de-7c3aed?style=flat-square&logo=globe)](https://sobhanhaerizadeh.de)
+[![Website](https://img.shields.io/badge/Website-sobhan.dev-7c3aed?style=flat-square&logo=globe)](https://sobhan.dev)
 
 ---
